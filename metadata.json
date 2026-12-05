@@ -1,0 +1,6 @@
+{
+  "name": "Nusantara Quest",
+  "description": "An interactive, mobile-first Indonesian cultural trivia game and artifact explorer for elementary students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

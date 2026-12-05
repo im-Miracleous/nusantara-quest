@@ -7,8 +7,18 @@ import type {
   QuizQuestion,
 } from '../types/game';
 
-export const HERO_BANNER_IMAGE =
-  '/src/assets/images/hero_nusantara_archipelago_1796441475522.jpg';
+const assetUrl = (relativePath: string): string => {
+  const base =
+    typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+      ? import.meta.env.BASE_URL
+      : '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${relativePath.replace(/^\//, '')}`;
+};
+
+export const HERO_BANNER_IMAGE = assetUrl(
+  'src/assets/images/hero_nusantara_archipelago_1796441475522.jpg',
+);
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -16,7 +26,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Food',
     indonesianName: 'Kuliner Nusantara',
     tagline: 'Tasty spices, rice cones & sweet island treats',
-    image: '/src/assets/images/category_indonesian_food_1796441477438.jpg',
+    image: assetUrl('src/assets/images/category_indonesian_food_1796441477438.jpg'),
     accentHex: '#F2B830',
     gradientClass: 'from-[#8C1D2C] via-[#4D1729] to-[#1B244A]',
   },
@@ -25,7 +35,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Clothing',
     indonesianName: 'Busana Tradisional',
     tagline: 'Hand-drawn Batik, Kebaya & shimmering weaves',
-    image: '/src/assets/images/category_indonesian_clothing_1796441478620.jpg',
+    image: assetUrl('src/assets/images/category_indonesian_clothing_1796441478620.jpg'),
     accentHex: '#14B8A6',
     gradientClass: 'from-[#164E63] via-[#1B2D52] to-[#1B244A]',
   },
@@ -34,7 +44,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Instruments',
     indonesianName: 'Alat Musik',
     tagline: 'Bamboo shakers, bronze gongs & island drums',
-    image: '/src/assets/images/category_indonesian_instruments_1796441478008.jpg',
+    image: assetUrl('src/assets/images/category_indonesian_instruments_1796441478008.jpg'),
     accentHex: '#F59E0B',
     gradientClass: 'from-[#7C2D12] via-[#3E1F34] to-[#1B244A]',
   },
@@ -43,7 +53,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Dance',
     indonesianName: 'Tari Tradisional',
     tagline: 'Golden crowns, rhythmic claps & storytelling moves',
-    image: '/src/assets/images/category_indonesian_dance_1796441478029.jpg',
+    image: assetUrl('src/assets/images/category_indonesian_dance_1796441478029.jpg'),
     accentHex: '#E0344D',
     gradientClass: 'from-[#991B3A] via-[#3A1B47] to-[#1B244A]',
   },

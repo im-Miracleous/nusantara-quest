@@ -15,6 +15,70 @@ interface IconProps {
   className?: string;
 }
 
+/** Custom Brand Emblem: Batik Medallion with Gunungan Spire, Kawung Compass Star & Archipelago Waves */
+export function NusantaraLogo({ className = 'w-8 h-8' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Outer Batik Gold Medallion */}
+      <rect
+        x="3"
+        y="3"
+        width="42"
+        height="42"
+        rx="12"
+        fill="#1B244A"
+        stroke="#F2B830"
+        strokeWidth="2.4"
+      />
+      {/* Inner hairline gold frame */}
+      <rect
+        x="6.5"
+        y="6.5"
+        width="35"
+        height="35"
+        rx="8.5"
+        stroke="#F9D976"
+        strokeOpacity="0.32"
+        strokeWidth="1"
+      />
+      {/* Crimson Gunungan / Mountain Spire */}
+      <path
+        d="M24 9.5C27.5 14.5 34.5 22.5 34.5 29.5H13.5C13.5 22.5 20.5 14.5 24 9.5Z"
+        fill="#C8233B"
+        stroke="#F2B830"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      {/* Four-petal Kawung Compass Star inside Gunungan */}
+      <path
+        d="M24 16.5L25.8 21.4L30.5 23.2L25.8 25L24 29.8L22.2 25L17.5 23.2L22.2 21.4L24 16.5Z"
+        fill="#F9D976"
+      />
+      <circle cx="24" cy="23.2" r="1.6" fill="#C8233B" />
+      {/* Twin Archipelago Teal Sea Waves */}
+      <path
+        d="M11 33.5C14.5 31.2 17.5 35.8 21 33.5C24.5 31.2 27.5 35.8 31 33.5C33.5 31.8 35.5 33.2 37 33.8"
+        stroke="#14B8A6"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 37.5C17 35.7 19.5 39.2 22.5 37.5C25.5 35.7 28 39.2 31 37.5C32.6 36.6 33.8 37.1 34.5 37.6"
+        stroke="#5EEAD4"
+        strokeOpacity="0.8"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 /** Custom SVG Icon: Indonesian Nasi Tumpeng cone & festive tray */
 export function FoodCategoryIcon({ className = 'w-6 h-6' }: IconProps) {
   return (

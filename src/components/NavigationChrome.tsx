@@ -1,6 +1,7 @@
 import { Award, Compass, Home, Music, Volume2, VolumeX } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { AppView } from '../types/game';
+import { NusantaraLogo } from './CulturalIcons';
 
 interface NavigationChromeProps {
   activeView: AppView;
@@ -43,16 +44,17 @@ export function DesktopTopBar({
   return (
     <header className="sticky top-0 z-30 hidden border-b border-[#F2B830]/20 bg-[#131A36]/92 backdrop-blur-md md:block">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
-        {/* Brand wordmark */}
+        {/* Brand emblem + wordmark */}
         <motion.button
           type="button"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.96 }}
           transition={SPRING_TAP}
           onClick={() => onNavigate('home')}
-          className="font-display shrink-0 whitespace-nowrap text-xl font-bold tracking-tight text-[#F9D976] transition-colors hover:text-[#FDF8EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2B830]"
+          className="font-display flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xl font-bold tracking-tight text-[#F9D976] transition-colors hover:text-[#FDF8EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2B830]"
         >
-          Nusantara Quest
+          <NusantaraLogo className="h-9 w-9 shrink-0 drop-shadow-sm" />
+          <span>Nusantara Quest</span>
         </motion.button>
 
         {/* Clean single-line text navigation links with gliding gold indicator */}
@@ -172,9 +174,10 @@ export function MobileTopBar({
         whileTap={{ scale: 0.95 }}
         transition={SPRING_TAP}
         onClick={() => onNavigate('home')}
-        className="font-display min-h-[44px] shrink-0 whitespace-nowrap text-base font-bold tracking-tight text-[#F9D976]"
+        className="font-display flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap text-base font-bold tracking-tight text-[#F9D976]"
       >
-        Nusantara Quest
+        <NusantaraLogo className="h-7 w-7 shrink-0" />
+        <span>Nusantara Quest</span>
       </motion.button>
 
       <div className="flex shrink-0 items-center gap-1.5">

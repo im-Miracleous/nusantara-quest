@@ -1,0 +1,87 @@
+name: Nusantara Quest CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Typecheck, Data Tests & Production Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Run TypeScript typecheck
+        run: npm run lint
+
+      - name: Run cultural data & game-logic verification tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify built output artifacts
+        run: |
+          test -f dist/index.html
+          test -d dist/src/assets/images
+
+  docker-smoke-test:
+    name: Docker Compose Build & Runtime Health Check
+    runs-on: ubuntu-latest
+    needs: test-and-build
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and start container with Docker Compose
+        run: docker compose up -d --build --wait
+
+      - name: Verify /health endpoint returns 200 OK
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3000/health)
+          echo "Health endpoint HTTP status: $STATUS"
+          test "$STATUS" -eq 200
+
+      - name: Verify Nusantara Quest app is served on port 3000
+        run: |
+          BODY=$(curl -fsS http://127.0.0.1:3000/)
+          echo "$BODY" | grep -q "Nusantara Quest"
+          echo "App homepage verified successfully."
+
+      - name: Verify cultural artwork is served statically
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3000/src/assets/images/hero_nusantara_archipelago_1796441475522.jpg)
+          echo "Hero image HTTP status: $STATUS"
+          test "$STATUS" -eq 200
+
+      - name: Print container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Tear down Docker Compose stack
+        if: always()
+        run: docker compose down -v --remove-orphans
